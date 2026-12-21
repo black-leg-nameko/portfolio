@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { profile } from "@/data/profile";
 import type { Publication } from "@/data/publications";
 
 /**
@@ -30,9 +31,12 @@ type Lead = "none" | "space" | "dot";
  * author list is nothing at all: "・" is already a full-width separator, and a space
  * after it would open a wider gap between two authors than inside either of their names.
  */
-function nameRun(publication: Publication): { text: string; lead: Lead }[] {
+type NamePiece = { text: string; lead: Lead; selfName?: string };
+
+function nameRun(publication: Publication): NamePiece[] {
   const separator = publication.ja ? "・" : ",";
   const authors = publication.authors.map((author, index) => ({
+    selfName: author === profile.name || author === "北島 琉斗" ? author : undefined,
     text: index < publication.authors.length - 1 ? `${author}${separator}` : author,
     lead: (publication.ja ? "none" : "space") as Lead,
   }));
@@ -86,17 +90,21 @@ export function PublicationList({
           // lang is set per entry, not per site: it is what puts Japanese metadata in the
           // sans face, and what keeps English venues out of it.
           const ja = publication.ja ? { lang: "ja" } : {};
-          // The short values get a line of their own. They are the only ones `dotted` can
-          // hold — and the only ones that carry links, which need a real target.
-          const hasIndex = Boolean(
-            publication.number || publication.date || publication.href || publication.doi,
-          );
-          const hasLink = Boolean(publication.href || publication.doi);
+          const href = publication.doi
+            ? `https://doi.org/${publication.doi}`
+            : publication.href;
+          const hasIndex = Boolean(publication.number || publication.date);
 
           return (
             <li key={publication.title}>
               <p className="entry-title" {...ja}>
-                {publication.title}
+                {href ? (
+                  <a className="block min-h-11 content-center" href={href} target="_blank" rel="noreferrer">
+                    {publication.title}
+                  </a>
+                ) : (
+                  publication.title
+                )}
               </p>
               <p className="meta mt-1" {...ja}>
                 {nameRun(publication).map((piece, index) => (
@@ -104,7 +112,16 @@ export function PublicationList({
                     {index > 0 && piece.lead === "none" && <wbr />}
                     {piece.lead === "space" && index > 0 && " "}
                     {piece.lead === "dot" && <BoundDot />}
-                    <span className="whitespace-nowrap">{piece.text}</span>
+                    <span className="whitespace-nowrap">
+                      {piece.selfName ? (
+                        <>
+                          <strong>{piece.selfName}</strong>
+                          {piece.text.slice(piece.selfName.length)}
+                        </>
+                      ) : (
+                        piece.text
+                      )}
+                    </span>
                   </Fragment>
                 ))}
               </p>
@@ -122,35 +139,11 @@ export function PublicationList({
                 <span {...ja}>{publication.venue}</span>
               </p>
               {hasIndex && (
-                // The negative margins give back the block padding `dotted` puts on a link
-                // to clear the touch-target floor — both sides of it, so the line sits in
-                // the entry at the same 20px as the two above it.
-                <p className={`meta dotted ${hasLink ? "-mt-3 -mb-3" : ""}`}>
-                  {/* Each value is wrapped, never the anchor itself: the dot is generated
-                      on the wrapper, and inside the anchor it would take the underline and
-                      land in the link's accessible name as "·page". */}
+                <p className="meta dotted">
                   {publication.number && <span>{publication.number}</span>}
                   {publication.date && (
                     <span>
                       <time dateTime={publication.date}>{publication.date}</time>
-                    </span>
-                  )}
-                  {publication.href && (
-                    <span>
-                      <a href={publication.href} target="_blank" rel="noreferrer">
-                        page
-                      </a>
-                    </span>
-                  )}
-                  {publication.doi && (
-                    <span>
-                      <a
-                        href={`https://doi.org/${publication.doi}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        doi
-                      </a>
                     </span>
                   )}
                 </p>
