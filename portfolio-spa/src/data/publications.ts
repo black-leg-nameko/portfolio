@@ -9,13 +9,15 @@ export type Publication = {
    * it is rather than inherit the flattering answer.
    */
   peerReviewed: boolean;
+  /** A program-listed poster, displayed separately from proceedings and domestic talks. */
+  poster?: true;
   /** Session or paper number, where the venue assigns one. */
   number?: string;
   /** Set when title / authors / venue are Japanese, so they render in the sans face. */
   ja?: boolean;
-  /** Set once the venue schedules the work; omitted while it is only accepted. */
+  /** First online date for proceedings papers; event date or month for presentations. */
   date?: string;
-  /** Publication state, shown only while it is not simply "published". */
+  /** Optional public status label. */
   status?: string;
   href?: string;
   doi?: string;
@@ -31,11 +33,13 @@ export const publications: Publication[] = [
     venue:
       "PRIMA 2026 — International Conference on Principles and Practice of Multi-Agent Systems",
     peerReviewed: true,
-    status: "Accepted",
+    status: "Published",
+    date: "2026-12-12",
+    doi: "10.1007/978-3-032-46902-1_31",
   },
   {
     title:
-      "Source-Validated Selective LLM Invocation for Direct Prompt-Injection Attempt Detection under False-Bypass Constraints",
+      "Source-Validated Selective LLM Invocation for Direct Prompt-Injection Attempt Detection Under False-Bypass Constraints",
     authors: [
       "Ryuto Kitajima",
       "Souya Yoshizuka",
@@ -46,7 +50,9 @@ export const publications: Publication[] = [
     affiliation: "Kyushu University / NICT",
     venue: "IWSEC 2026 — International Workshop on Security",
     peerReviewed: true,
-    status: "Accepted",
+    status: "Published",
+    date: "2026-11-24",
+    doi: "10.1007/978-981-92-8251-7_14",
   },
   {
     title: "TIE: A Temporal Inconsistency Exploitation Threat Class for Cross-Chain Bridges",
@@ -54,15 +60,37 @@ export const publications: Publication[] = [
     affiliation: "Kyushu University",
     venue: "ICICS 2026 — International Conference on Information and Communications Security",
     peerReviewed: true,
-    status: "Accepted",
+    status: "Published",
+    date: "2026-10-17",
+    doi: "10.1007/978-981-92-6834-4_27",
   },
   {
-    title: "A Formal Semantics of Ownership for Multi-Chain NFT Systems",
+    title: "A Formal Semantics of Ownership for Multi-chain NFT Systems",
     authors: ["Ryuto Kitajima", "Kouichi Sakurai"],
     affiliation: "Kyushu University",
     venue: "ICICS 2026 — International Conference on Information and Communications Security",
     peerReviewed: true,
-    status: "Accepted",
+    status: "Published",
+    date: "2026-10-17",
+    doi: "10.1007/978-981-92-6834-4_32",
+  },
+  {
+    title:
+      "Prompt Injection in Blockchain Registries: Victim Exclusion in LLM-Based Agent Selection",
+    authors: [
+      "Ryuto Kitajima",
+      "Minjung Park",
+      "Sangmi Chai",
+      "Kohei Miyamoto",
+      "Takeshi Takahashi",
+      "Kouichi Sakurai",
+    ],
+    venue: "AICompS 2026",
+    peerReviewed: false,
+    poster: true,
+    number: "Po-22",
+    date: "2026-12-02",
+    href: "https://aicomps2026.conferenceservice.jp/program_detail",
   },
   {
     title:
