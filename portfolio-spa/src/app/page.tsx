@@ -15,8 +15,10 @@ const peerReviewed = publications.filter(
   (publication) => publication.peerReviewed,
 );
 const notPeerReviewed = publications.filter(
-  (publication) => !publication.peerReviewed,
+  (publication) => !publication.peerReviewed && !publication.poster,
 );
+
+const posters = publications.filter((publication) => publication.poster);
 
 export default function HomePage() {
   return (
@@ -57,6 +59,11 @@ export default function HomePage() {
                 label="査読付き国際会議"
                 labelEn="Peer-reviewed"
                 publications={peerReviewed}
+              />
+              <PublicationList
+                label="ポスター"
+                labelEn="Posters"
+                publications={posters}
               />
               <PublicationList
                 label="国内学会発表(査読無し)"
